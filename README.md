@@ -59,7 +59,8 @@ Leakage-audited, stratified splits (see [`data/README.md`](data/README.md) for t
 ├── notebooks/
 │   ├── 01_Kazakh_AI_Text_EDA.ipynb            # Exploratory data analysis
 │   ├── 02_Kazakh_AI_Data_Cleaning.ipynb       # Curation, dedup, leakage-free re-split
-│   └── 03_Kazakh_AI_Detection_KerasNLP_v5.ipynb  # Fine-tuning + evaluation + stats
+│   ├── 03_Kazakh_AI_Detection_KerasNLP_v5.ipynb  # Fine-tuning + evaluation + stats
+│   └── 04–09, 00_setup_and_check                # Robustness analyses (2026 revision)
 ├── data/
 │   ├── raw/       # Original pooled splits
 │   ├── cleaned/   # Curated splits used for reported results
@@ -70,6 +71,7 @@ Leakage-audited, stratified splits (see [`data/README.md`](data/README.md) for t
     ├── metrics/       # all_metrics.json, per_seed_scores.json
     ├── predictions/   # per-model test-set predictions (CSV)
     └── run_manifest.json
+└── round2_rescoring_analyses.py   # Post-hoc re-scoring analyses (CPU, no retraining)
 ```
 
 ## Pipeline
@@ -161,6 +163,45 @@ jupyter lab   # then run notebooks 01 → 02 → 03 in order
 ```
 
 Heavy EDA cells (transformer tokenizer, sentence-transformer embeddings, t-SNE/UMAP) are gated behind a `RUN_HEAVY` flag in notebook 01's config cell.
+
+## Reproducibility: computational environment
+
+This section documents the setup behind the results in the IEEE Access article
+"Detecting AI-Generated and AI-Obfuscated Text in Kazakh: A Low-Resource Language Benchmark of Multilingual Transformers".
+
+### Models (published checkpoint sizes)
+
+| Model | KerasNLP preset | Pre-training corpus | Vocabulary | Parameters |
+|---|---|---|---|---|
+| XLM-RoBERTa (base) | `xlm_roberta_base_multi` | CC-100, 100 languages | 250k SentencePiece | 270M |
+| mDeBERTa-v3 (base) | `deberta_v3_base_multi` | CC-100 | 250k SentencePiece | 276M (86M backbone + 190M embeddings) |
+| Multilingual BERT (cased) | `bert_base_multi` | Wikipedia, 104 languages | 119,547 WordPiece | 177M |
+| DistilmBERT | `distil_bert_base_multi` | distilled from multilingual BERT | 119,547 WordPiece | 134M |
+
+All encoders: full fine-tuning, maximum sequence length 256, AdamW (lr 2e-5, weight decay 0.01),
+up to 5 epochs, effective batch size 16, early stopping on development loss (patience 2), balanced class weights,
+no learning-rate scheduler, no warm-up, no gradient clipping.
+
+### Software and hardware
+
+| Run | Software | Hardware | Notes |
+|---|---|---|---|
+| Original evaluation (`notebooks/03`) | Python 3.11, Keras 3.15.0, KerasNLP 0.29.1, JAX backend, mixed float16, scikit-learn | single GPU | batch size 16; seeds {42, 1, 2} |
+| Multi-seed replication (`notebooks/09`) | Keras 3 with JAX backend, versions: **TODO** | GPU: **TODO** | micro-batch 16, 8 or 4 with gradient accumulation to an effective batch of 16; seeds {42, 1, ..., 9} or {42, 1, ..., 4} |
+| Paired paraphrase generation (`notebooks/07`) | PyTorch 2.11 + Transformers, bitsandbytes | Tesla T4 | Qwen2.5-7B-Instruct, 4-bit NF4 weights, temperature 0.8, top-p 0.95, seed 42 |
+| Cross-generator generation (`notebooks/08`) | PyTorch + Transformers | GPU: **TODO** | Mistral-7B-Instruct-v0.3, half precision, temperature 0.8, top-p 0.95, 400-token cap, seed 42 |
+| Post-hoc re-scoring analyses (`round2_rescoring_analyses.py`) | NumPy, pandas, SciPy, scikit-learn | CPU only | seed 42; about 2 minutes |
+
+Tokenizer fertility and truncation (`notebooks/04`, part C) are computed on the 900-document test partition.
+The "retained" value is the pooled share of sub-tokens that survive the 256-token limit
+(sum of retained sub-tokens divided by sum of sub-tokens), not a per-document mean.
+
+### Reproducing the post-hoc analyses
+
+```bash
+pip install numpy pandas scipy scikit-learn
+python round2_rescoring_analyses.py --repo . --out results_r3
+```
 
 ## License
 
