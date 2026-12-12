@@ -187,9 +187,9 @@ no learning-rate scheduler, no warm-up, no gradient clipping.
 | Run | Software | Hardware | Notes |
 |---|---|---|---|
 | Original evaluation (`notebooks/03`) | Python 3.11, Keras 3.15.0, KerasNLP 0.29.1, JAX backend, mixed float16, scikit-learn | single GPU | batch size 16; seeds {42, 1, 2} |
-| Multi-seed replication (`notebooks/09`) | Keras 3 with JAX backend, versions: **TODO** | GPU: **TODO** | micro-batch 16, 8 or 4 with gradient accumulation to an effective batch of 16; seeds {42, 1, ..., 9} or {42, 1, ..., 4} |
+| Multi-seed replication (`notebooks/09`) | Keras 3.15.0, KerasNLP 0.29.1, JAX backend, mixed float16 | NVIDIA A100 | micro-batch 16, 8 or 4 with gradient accumulation to an effective batch of 16; seeds {42, 1, ..., 9} or {42, 1, ..., 4} |
 | Paired paraphrase generation (`notebooks/07`) | PyTorch 2.11 + Transformers, bitsandbytes | Tesla T4 | Qwen2.5-7B-Instruct, 4-bit NF4 weights, temperature 0.8, top-p 0.95, seed 42 |
-| Cross-generator generation (`notebooks/08`) | PyTorch + Transformers | GPU: **TODO** | Mistral-7B-Instruct-v0.3, half precision, temperature 0.8, top-p 0.95, 400-token cap, seed 42 |
+| Cross-generator generation (`notebooks/08`) | PyTorch + Transformers | NVIDIA A100 | Mistral-7B-Instruct-v0.3, half precision, temperature 0.8, top-p 0.95, 400-token cap, seed 42 |
 | Post-hoc re-scoring analyses (`round2_rescoring_analyses.py`) | NumPy, pandas, SciPy, scikit-learn | CPU only | seed 42; about 2 minutes |
 
 Tokenizer fertility and truncation (`notebooks/04`, part C) are computed on the 900-document test partition.
