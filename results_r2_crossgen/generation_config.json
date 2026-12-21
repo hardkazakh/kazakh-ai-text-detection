@@ -1,0 +1,11 @@
+{
+  "paraphraser_id": "Qwen/Qwen2.5-7B-Instruct",
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "load_in_4bit": true,
+  "seed": 42,
+  "chat_template": true,
+  "new_token_multiplier": 1.8,
+  "max_new_tokens_cap": 768,
+  "max_src_tokens": 896
+}

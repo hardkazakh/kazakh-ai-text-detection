@@ -1,0 +1,14 @@
+{
+  "method": "exact Jaccard + containment over word 5-gram shingles via inverted index (no LSH threshold)",
+  "k_shingle": 5,
+  "n_obfuscated": 1000,
+  "n_reference_docs": 4998,
+  "n_obf_sharing_at_least_one_5gram": 126,
+  "max_jaccard": 0.044118,
+  "mean_jaccard": 0.001644,
+  "p99_jaccard": 0.025641,
+  "n_with_jaccard_ge_0.2": 0,
+  "max_containment": 0.107143,
+  "n_with_containment_ge_0.5": 0,
+  "positive_control_jaccard": 0.8992
+}
