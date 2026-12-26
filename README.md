@@ -204,6 +204,21 @@ pip install numpy pandas scipy scikit-learn
 python round2_rescoring_analyses.py --repo . --out results_r3
 ```
 
+## Corrections and notes
+
+- **Similarity check (December 2026).** An exact comparison over word 5-grams found that 126 of the 1,000 AI-obfuscated
+  documents share at least one 5-gram with a human-written or AI-generated document. The maximum Jaccard similarity is
+  **0.044**, and no document reaches 0.2. An earlier approximate check reported a maximum of 0.0; please use the values in
+  [`pairing_check.json`](results/revision_1/results_r2_paired/pairing_check.json). The conclusion is unchanged: the released
+  classes are unpaired.
+- **Cross-generator predictions.** Per-document predictions for the Mistral experiment were not retained. The generated
+  texts, the evaluation set and the summary metrics are in
+  [`results/revision_1/results_r2_crossgen`](results/revision_1/results_r2_crossgen).
+- **Moved folders.** `results_r2`, `results_r2_crossgen`, `results_r2_paired` and `results_r2_seeds` are now in
+  [`results/revision_1`](results/revision_1). The files are unchanged.
+
 ## License
 
-Code is released under the MIT License (see [`LICENSE`](LICENSE)). **The dataset may carry its own terms** — confirm the source data's license and usage rights before redistributing (see the note in [`data/README.md`](data/README.md)).
+- **Code:** MIT License (see [`LICENSE`](LICENSE)).
+- **Data:** the source texts come from Til-Qazyna and are used under the Apache License 2.0
+  (see [`data/LICENSE`](data/LICENSE)). The changes made to them are described in [`data/README.md`](data/README.md).

@@ -52,6 +52,10 @@ Produced by `notebooks/02_Kazakh_AI_Data_Cleaning.ipynb`: Unicode-safe cleaning,
 | Reading | 426 | 95 | 78 |
 | Story | 263 | 71 | 66 |
 
-## ⚠️ Licensing note
+## License and attribution
 
-Confirm the license and usage rights of the underlying source texts before redistributing this dataset publicly. The MIT license in the repository root covers the **code**, not necessarily the **data**.
+The source texts come from Til-Qazyna and are used under the Apache License 2.0 (see [`LICENSE`](LICENSE)).
+The MIT license in the repository root covers the code only.
+
+**Changes to the source texts:** the texts were pooled, labelled and split (`raw/`), then cleaned, filtered, deduplicated
+and re-split (`cleaned/`) with `notebooks/02_Kazakh_AI_Data_Cleaning.ipynb`.
