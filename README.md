@@ -2,6 +2,16 @@
 
 Detecting **AI-generated** and **AI-obfuscated** text in **Kazakh** — a low-resource, Cyrillic-script language. This repository benchmarks five models on a three-way classification task and includes the full pipeline: exploratory data analysis, leakage-free data curation, and seed-ensembled transformer fine-tuning with statistical significance testing.
 
+## Model and dataset on Hugging Face
+
+| | Link | Contents |
+|---|---|---|
+| **Model** | [hardkazakh/kazakh-ai-text-detector](https://huggingface.co/hardkazakh/kazakh-ai-text-detector) | Fine-tuned mDeBERTa-v3 (Keras), with usage code |
+| **Dataset** | [hardkazakh/kazakh-ai-text-detection](https://huggingface.co/datasets/hardkazakh/kazakh-ai-text-detection) | The cleaned train, dev and test splits (5,998 texts) |
+
+The uploaded model is a new single training run (seed 42) made for release in December 2026. It scores 0.901 macro-F1 and
+0.896 accuracy on the test set, so its scores differ from the published results below.
+
 ## Task
 
 Given a passage of Kazakh text, classify it into one of three classes:
