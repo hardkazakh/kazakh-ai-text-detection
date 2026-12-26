@@ -70,6 +70,7 @@ Leakage-audited, stratified splits (see [`data/README.md`](data/README.md) for t
     ├── tables/        # table1–table6, per-model classification reports
     ├── metrics/       # all_metrics.json, per_seed_scores.json
     ├── predictions/   # per-model test-set predictions (CSV)
+    ├── revision_1/    # Robustness analyses: results_r2, _crossgen, _paired, _seeds
     └── run_manifest.json
 └── round2_rescoring_analyses.py   # Post-hoc re-scoring analyses (CPU, no retraining)
 ```
@@ -116,13 +117,13 @@ repository — notebooks 04, 05 and 06 need no GPU and no retraining, because th
 
 | Notebook | Question | Result | Tables |
 |---|---|---|---|
-| `04` | Is the AI-obfuscated class recognised by its shortness? | **No.** On a strictly length-matched subset (390 docs, 130/class, median 39 words in *every* class) macro-F1 falls only 0.026–0.057, while a word-count-only control collapses 0.416 → 0.233 | `results_r2/table_A1*`, `table_A2` |
-| `04` | How does Kazakh morphology interact with the 256-token limit? | Fertility 1.96 (XLM-R) / 2.41 (mDeBERTa) / 2.93 (mBERT, DistilmBERT) sub-tokens per word, near-constant across classes. Truncation is **not**: 0% of AI-obfuscated vs 25–30% of human documents | `results_r2/table_A6`, `table_A7` |
-| `05` | Is there near-duplicate leakage across splits? | **None.** MinHash LSH (128 perms) + exact Jaccard verification, thresholds 0.5–0.9, word-5-gram and char-8-gram shingles: zero cross-split pairs everywhere, zero contaminated test documents | `results_r2/table_A3`, `table_A4` |
-| `06` | How much signal is basic surface statistics? | 31 surface features reach 0.715; TF-IDF 0.775; TF-IDF + surface 0.841 — still 0.076 below the best transformer ensemble | `results_r2/table_A5*` |
-| `09` | Does the model ranking survive reseeding? | **No.** Over 30 runs, seed SD is 0.034 (mDeBERTa) and 0.217 (XLM-R, including one degenerate run), larger than every gap between encoders. Wilcoxon signed-rank on paired per-seed scores separates no pair (all *p*<sub>Holm</sub> = 1.00), and the top-two ensemble ordering flips | `results_r2_seeds/*` |
-| `08` | Does detection transfer to an unseen generator? | **No.** Against Mistral-7B-Instruct-v0.3, binary macro-F1 drops 0.897 → 0.692 and machine recall falls to **0.475**, while human recall is preserved at 0.916 | `results_r2_crossgen/table_crossgenerator.csv` |
-| `07` | What does LLM paraphrasing do to the decision? | A single paraphrasing pass does **not** evade the binary decision (AI arm 82.4% → 85.7%, *p* = 0.374). But only 4.6–6.8% of genuine paraphrases receive the AI-obfuscated label, so that class recognises the corpus's own paraphrasing procedure rather than paraphrasing in general | `results_r2_paired/*` |
+| `04` | Is the AI-obfuscated class recognised by its shortness? | **No.** On a strictly length-matched subset (390 docs, 130/class, median 39 words in *every* class) macro-F1 falls only 0.026–0.057, while a word-count-only control collapses 0.416 → 0.233 | `results/revision_1/results_r2/table_A1*`, `table_A2` |
+| `04` | How does Kazakh morphology interact with the 256-token limit? | Fertility 1.96 (XLM-R) / 2.41 (mDeBERTa) / 2.93 (mBERT, DistilmBERT) sub-tokens per word, near-constant across classes. Truncation is **not**: 0% of AI-obfuscated vs 25–30% of human documents | `results/revision_1/results_r2/table_A6`, `table_A7` |
+| `05` | Is there near-duplicate leakage across splits? | **None.** MinHash LSH (128 perms) + exact Jaccard verification, thresholds 0.5–0.9, word-5-gram and char-8-gram shingles: zero cross-split pairs everywhere, zero contaminated test documents | `results/revision_1/results_r2/table_A3`, `table_A4` |
+| `06` | How much signal is basic surface statistics? | 31 surface features reach 0.715; TF-IDF 0.775; TF-IDF + surface 0.841 — still 0.076 below the best transformer ensemble | `results/revision_1/results_r2/table_A5*` |
+| `09` | Does the model ranking survive reseeding? | **No.** Over 30 runs, seed SD is 0.034 (mDeBERTa) and 0.217 (XLM-R, including one degenerate run), larger than every gap between encoders. Wilcoxon signed-rank on paired per-seed scores separates no pair (all *p*<sub>Holm</sub> = 1.00), and the top-two ensemble ordering flips | `results/revision_1/results_r2_seeds/*` |
+| `08` | Does detection transfer to an unseen generator? | **No.** Against Mistral-7B-Instruct-v0.3, binary macro-F1 drops 0.897 → 0.692 and machine recall falls to **0.475**, while human recall is preserved at 0.916 | `results/revision_1/results_r2_crossgen/table_crossgenerator.csv` |
+| `07` | What does LLM paraphrasing do to the decision? | A single paraphrasing pass does **not** evade the binary decision (AI arm 82.4% → 85.7%, *p* = 0.374). But only 4.6–6.8% of genuine paraphrases receive the AI-obfuscated label, so that class recognises the corpus's own paraphrasing procedure rather than paraphrasing in general | `results/revision_1/results_r2_paired/*` |
 
 ### Run order
 

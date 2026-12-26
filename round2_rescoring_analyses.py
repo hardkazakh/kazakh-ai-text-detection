@@ -214,7 +214,7 @@ def main():
             k = next(k for k in range(n_disc // 2, n_disc + 1) if 2 * stats.binom.sf(k - 1, n_disc, 0.5) < alpha)
             print(f"   discordant={n_disc} alpha={alpha}: {k}/{n_disc - k} -> accuracy gap "
                   f"{(2 * k - n_disc) / len(te) * 100:.2f} pp")
-    seeds = pd.read_csv(repo / "results_r2_seeds/per_seed_scores_extended.csv")
+    seeds = pd.read_csv(repo / "results/revision_1/results_r2_seeds/per_seed_scores_extended.csv")
     wide = seeds.pivot(index="seed", columns="model", values="macro_f1")
     diff = (wide["mDeBERTa-v3 (base)"] - wide["XLM-R (base)"]).dropna()
     diff = diff[wide.loc[diff.index, "XLM-R (base)"] > 0.3]  # drop the degenerate run
